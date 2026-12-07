@@ -14,19 +14,6 @@ import java.util.Scanner;
  */
 public class EscapeRoom
 {
-  /* TO-DO: Process game commands from user input:
-      right, left, up, down: move player size of move, m, if player try to go off grid or bump into wall, score decreases
-      jump over 1 space: player cannot jump over walls
-      pick up prize: score increases, if there is no prize, penalty
-      help: display all possible commands
-      end: reach the far right wall, score increase, game ends, if game ends without reaching far right wall, penalty
-      replay: shows number of player steps and resets the board, player or another player can play the same board
-        
-      if player land on a trap, spring a trap to increase score: the program must first check if there is a trap, if none exists, penalty
-      Note that you must adjust the score with any method that returns a score
-      Optional: create a custom image for player - use the file player.png on disk
-    */
-
   public static void main(String[] args) 
   {      
     // welcome message
@@ -45,7 +32,6 @@ public class EscapeRoom
     
     int score = 0;
 
-    Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
     "pickup", "p", "quit", "q", "replay", "help", "?"};
@@ -54,15 +40,21 @@ public class EscapeRoom
     boolean play = true;
     while (play)
     {
+      // get user command
+      System.out.print("Enter command: ");
+      String input = UserInput.getLine().trim().toLowerCase();
 
-      // get user command and validate
-      System.out.print("Enter command:");
-      String input = UserInput.getValidInput(validCommands);
-
-	    /* process user commands*/
-    
-      /* uncomment when user quits */
-      // play = false;
+      if (input.equals("help") || input.equals("?"))
+      {
+        System.out.println("\nValid Commands:");
+        System.out.println("Move: right (r), left (l), up (u), down (d)");
+        System.out.println("Jump: jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd)");
+        System.out.println("Other: pickup (p), replay, quit (q), help (?)\n");
+      }
+      else if (input.equals("quit") || input.equals("q"))
+      {
+        play = false;
+      }
     }
 
     score += game.endGame();
@@ -71,5 +63,4 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-
         
