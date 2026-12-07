@@ -31,6 +31,7 @@ public class EscapeRoom
     int py = 0; 
     
     int score = 0;
+    int moveScore = 5;
 
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
@@ -40,6 +41,9 @@ public class EscapeRoom
     boolean play = true;
     while (play)
     {
+      px = 0;
+      py = 0;
+
       // get user command
       System.out.print("Enter command: ");
       String input = UserInput.getLine().trim().toLowerCase();
@@ -51,9 +55,38 @@ public class EscapeRoom
         System.out.println("Jump: jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd)");
         System.out.println("Other: pickup (p), replay, quit (q), help (?)\n");
       }
+      else if (input.equals("right") || input.equals("r"))
+      {
+        px = m;
+        score += game.movePlayer(px, py);
+        score += moveScore;
+      }
+      else if (input.equals("left") || input.equals("l"))
+      {
+        px = -m;
+        score += game.movePlayer(px, py);
+        score += moveScore;
+      }
+      else if (input.equals("up") || input.equals("u"))
+      {
+        py = -m;
+        score += game.movePlayer(px, py);
+        score += moveScore;
+      }
+      else if (input.equals("down") || input.equals("d"))
+      {
+        py = m;
+        score += game.movePlayer(px, py);
+        score += moveScore;
+      }
       else if (input.equals("quit") || input.equals("q"))
       {
         play = false;
+      }
+
+      if (play)
+      {
+        System.out.println("Current score: " + score);
       }
     }
 
@@ -63,4 +96,3 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-        
