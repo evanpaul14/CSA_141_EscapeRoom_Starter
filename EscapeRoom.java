@@ -32,6 +32,8 @@ public class EscapeRoom
     
     int score = 0;
     int moveScore = 5;
+    int jumpScore = 10;
+    int invalidPenalty = 5;
 
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
@@ -79,9 +81,38 @@ public class EscapeRoom
         score += game.movePlayer(px, py);
         score += moveScore;
       }
+      else if (input.equals("jump") || input.equals("jr"))
+      {
+        px = 2 * m;
+        score += game.movePlayer(px, py);
+        score += jumpScore;
+      }
+      else if (input.equals("jumpleft") || input.equals("jl"))
+      {
+        px = -2 * m;
+        score += game.movePlayer(px, py);
+        score += jumpScore;
+      }
+      else if (input.equals("jumpup") || input.equals("ju"))
+      {
+        py = -2 * m;
+        score += game.movePlayer(px, py);
+        score += jumpScore;
+      }
+      else if (input.equals("jumpdown") || input.equals("jd"))
+      {
+        py = 2 * m;
+        score += game.movePlayer(px, py);
+        score += jumpScore;
+      }
       else if (input.equals("quit") || input.equals("q"))
       {
         play = false;
+      }
+      else
+      {
+        System.out.println("Invalid command! -" + invalidPenalty + " points. Type 'help' for commands.");
+        score -= invalidPenalty;
       }
 
       if (play)
